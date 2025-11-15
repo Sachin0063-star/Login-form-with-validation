@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login form</title>
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .login-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 320px;
+  }
+
+  .login {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .email, .password {
+    margin-bottom: 15px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+  }
+
+  .error {
+    color: red;
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background: #0056b3;
+  }
+</style>
+
+<body>
+    <div class="login-container">
+        <form id="login-form">
+            <div class="login">Login</div>
+            <div class="email">
+                <input type="email" id="email" placeholder="Enter your email">
+                <small class="error" id="emailError"></small>
+            </div>
+            <div class="password">
+                <input type="password" id="password" placeholder="Enter password">
+                <small class="error" id="passwordError"></small>
+            </div>
+             <button type="submit" id="button">Submit</button>
+        </form>
+       
+    </div>
+    <script>
+        const form=document.getElementById('login-form')
+        const email=document.getElementById('email')
+        const emailError=document.getElementById('emailError')
+        const password=document.getElementById('password')
+        const passwordError=document.getElementById('passwordError')
+        const submitBtn=document.getElementById('button')
+
+        form.addEventListener('submit',function(e){
+            e.preventDefault();
+            let valid=true;
+
+            // Email-validation
+            if(email.value.trim()===""){
+                emailError.textContent="Email is required"
+                valid=false
+            }else if(!/\S+@\S+\.\S+/.test(email.value)){
+                emailError.textContent="Enter a valid email"
+                valid=false
+            }else{
+                emailError.textContent=""
+            }
+            // password validation
+            if(password.value.trim()===""){
+                emailError.textContent="Password is required"
+                valid=false
+            }else if(email.value.length<6){
+                emailError.textContent="password must be in 6 digit"
+                valid=false
+            }else{
+                passwordError.textContent=""
+            }
+            
+            if(valid){
+                alert("login sucessfully")
+            }
+
+        
+
+        });
+    </script>
+
+    
+</body>
+</html>
